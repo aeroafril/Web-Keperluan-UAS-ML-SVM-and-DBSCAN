@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penilaian Mobil & Segmentasi Pelanggan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Penilaian mobil & segmentasi pelanggan</h1>
+
+    <nav>
+      <button type="button" class="tab" data-tab="klasifikasi" aria-pressed="true">Klasifikasi mobil</button>
+      <button type="button" class="tab" data-tab="clustering" aria-pressed="false">Clustering pelanggan</button>
+    </nav>
+
+    <section id="klasifikasi">
+      <p>Pilih spesifikasi mobil, lalu model SVM menentukan kelayakannya.</p>
+      <form data-url="/predict/klasifikasi">
+        <div id="pilihan"></div>
+        <button class="kirim">Nilai mobil</button>
+        <ol class="skala">
+          <li data-kelas="unacc">Tidak layak</li>
+          <li data-kelas="acc">Layak</li>
+          <li data-kelas="good">Bagus</li>
+          <li data-kelas="vgood">Sangat bagus</li>
+        </ol>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+
+    <section id="clustering" hidden>
+      <p>Isi pengeluaran tahunan pelanggan, lalu model DBSCAN mencari kelompoknya.</p>
+      <form data-url="/predict/clustering">
+        <div id="angka" class="grid"></div>
+        <button class="kirim">Cari cluster</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
